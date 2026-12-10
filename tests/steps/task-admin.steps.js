@@ -1,9 +1,10 @@
 const path = require("node:path");
 const { pathToFileURL } = require("node:url");
 const { expect } = require("@playwright/test");
+const { randomUUID } = require("node:crypto");
 const { createBdd } = require("playwright-bdd");
 
-const { Given, When, Then } = createBdd();
+const { Before, Given, When, Then } = createBdd();
 
 const APP_URL = pathToFileURL(path.resolve(__dirname, "../../index.html")).href;
 const STORAGE_KEY = "taskmanager.tasks";
@@ -11,9 +12,15 @@ const STORAGE_KEY = "taskmanager.tasks";
 // Tasks seeded by the current scenario (Given steps), used by later Then steps.
 let seeded = [];
 
+Before(() => {
+  seeded = [];
+});
+
 const taskList = (page) => page.getByRole("region", { name: "Tasks", exact: true });
 const taskDetails = (page) => page.getByRole("region", { name: "Task details", exact: true });
-const taskRow = (page, title) => taskList(page).getByRole("listitem").filter({ hasText: title });
+// Match the row whose title is exactly `title`, so "Buy" does not match "Buy supplies".
+const taskRow = (page, title) =>
+  taskList(page).getByRole("listitem").filter({ has: page.getByText(title, { exact: true }) });
 const detailValue = (page, label) =>
   taskDetails(page).locator("dt", { hasText: label }).locator("xpath=following-sibling::dd[1]");
 
@@ -27,13 +34,12 @@ async function writeStoredTasks(page, tasks) {
 }
 
 function newTask({ title, date = "", description = "", status = "Pending" }) {
-  return { id: crypto.randomUUID(), title, date, description, status };
+  return { id: randomUUID(), title, date, description, status };
 }
 
 Given("the task manager is open", async ({ page }) => {
   await page.goto(APP_URL);
   await page.evaluate((key) => localStorage.removeItem(key), STORAGE_KEY);
-  seeded = [];
   await page.reload();
 });
 
