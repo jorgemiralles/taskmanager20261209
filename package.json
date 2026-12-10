@@ -1,0 +1,15 @@
+{
+  "name": "taskmanager20261209",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static task manager with Gherkin-driven end-to-end tests",
+  "scripts": {
+    "test:e2e": "node node_modules/playwright-bdd/dist/cli/index.js && node node_modules/@playwright/test/cli.js test",
+    "test:e2e:headed": "node node_modules/playwright-bdd/dist/cli/index.js && node node_modules/@playwright/test/cli.js test --headed"
+  },
+  "license": "ISC",
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "playwright-bdd": "^9.2.1"
+  }
+}
