@@ -18,6 +18,15 @@ Full details in `specs/start/spec.md`.
 - **Accessibility:** semantic HTML, labelled controls, `role="alert"` for errors and `role="status"` for confirmations.
 - **Run:** open `index.html` or serve the folder with any static file server.
 
+## Testing
+
+- **E2E tests:** Playwright with `playwright-bdd`. Scenarios come straight from the `.feature` files under `specs/`; step definitions live in `tests/steps/`.
+- **Config:** `playwright.config.js` (features `specs/**/*.feature`, Chromium only).
+- **Setup:** `npm install`, then `npx playwright install chromium` once per machine.
+- **Run:** `npm run test:e2e` (headed: `npm run test:e2e:headed`). The script generates the BDD specs with `bddgen` and then runs `playwright test`.
+- **Generated files:** `.features-gen/`, `test-results/` and `playwright-report/` are git-ignored; do not commit them.
+- **Rules:** when a scenario changes, update its step definitions to match. Do not weaken assertions to make tests pass. Tests load the app over `file://`, so no server is needed.
+
 ## Repository
 
 - Default branch: `main`
