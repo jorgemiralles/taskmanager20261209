@@ -2,8 +2,7 @@ name: E2E tests
 
 on:
   push:
-  pull_request:
-  workflow_dispatch:
+    branches: [main]
 
 jobs:
   e2e:
